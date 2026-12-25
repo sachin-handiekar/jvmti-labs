@@ -233,7 +233,8 @@ lab09_advanced_techniques)
 lab10_profiler_agent)
     run "" ProfilerTestApp
     P=profiler_output.txt
-    expect $P '^ProfilerTestApp\.main;.*ProfilerTestApp\.hotMethod [0-9]+$'
+    expect $P '^ProfilerTestApp\.main;ProfilerTestApp\.processBatch;ProfilerTestApp\.priceOrders [0-9]+$'
+    expect $P '^ProfilerTestApp\.main;ProfilerTestApp\.processBatch;ProfilerTestApp\.sortOrders [0-9]+$'
     reject $P 'ReferenceHandler|FinalizerThread|CleanerImpl'   # idle threads filtered
     reject $P '^[^ ]*;[^ ;]*;\.'                                  # no ';' inside class names
     ;;
@@ -349,7 +350,7 @@ lab09_advanced_techniques/solutions/lock_vs_tls)
 lab10_profiler_agent/solutions/self_time)
     run "" ProfilerTestApp
     expect out.txt '^\[Profiler\] Top methods by self time \([1-9][0-9]* samples\):$'
-    expect out.txt '^\[Profiler\]   1\. ProfilerTestApp\.(hotMethod|fibonacci) '
+    expect out.txt '^\[Profiler\]   1\. ProfilerTestApp\.(priceOrders|sortOrders) '
     ;;
 lab11_deployment_agent/solutions/method_timing)
     run "package=com/example" -cp . com.example.DeployTestApp

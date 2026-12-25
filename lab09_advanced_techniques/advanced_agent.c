@@ -182,7 +182,7 @@ JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM *vm, char *options, void *reserved) {
 
     jvmtiError err;
 
-    /* Raw monitors can be created in any phase, even OnLoad */
+    /* Raw monitors can be created in the OnLoad and live phases only */
     err = (*jvmti)->CreateRawMonitor(jvmti, "agent_lock", &agent_lock);
     CHECK_JVMTI_ERROR(jvmti, err, "CreateRawMonitor");
     if (err != JVMTI_ERROR_NONE) return JNI_ERR;
