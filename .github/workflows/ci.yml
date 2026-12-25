@@ -35,10 +35,12 @@ jobs:
           - lab03_event_registration
           - lab04_thread_class_inspection
           - lab04b_virtual_threads
+          - lab04c_lock_contention
           - lab05_heap_stack_agent
           - lab06_class_transform_agent
           - lab06b_class_patcher
           - lab07_jvm_runtime_agent
+          - lab07b_startup_timeline
           - lab08_exception_agent
           - lab08b_mini_debugger
           - lab09_advanced_techniques

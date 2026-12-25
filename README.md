@@ -1,6 +1,6 @@
 # JVMTI Labs
 
-This repository contains hands-on labs for learning JVMTI (JVM Tool Interface). They are the companion code for the book [Learning JVMTI](https://github.com/sachin-handiekar/learning-jvmti): lab *N* goes with chapter *N*.
+This repository contains hands-on labs for learning JVMTI (JVM Tool Interface). They are the companion code for the book *Learning JVMTI*: lab *N* goes with chapter *N*.
 
 Each lab directory contains a self-contained JVMTI agent with a companion Java test application, CMake build file, and lab-specific README.
 
@@ -13,10 +13,12 @@ Each lab directory contains a self-contained JVMTI agent with a companion Java t
 | 3   | lab03_event_registration            | Capabilities, event callbacks, method/thread tracking      |
 | 4   | lab04_thread_class_inspection       | Thread dump: states (incl. TIMED_WAITING vs WAITING), stack walking, line numbers |
 | 4b  | lab04b_virtual_threads              | Virtual threads (JDK 21+): what GetAllThreads and ThreadStart miss, and how to see them |
+| 4c  | lab04c_lock_contention              | Where threads wait for each other's locks, from MonitorContendedEnter/Entered |
 | 5   | lab05_heap_stack_agent              | Heap walking with IterateThroughHeap, stack analysis       |
 | 6   | lab06_class_transform_agent         | Class load monitor built on ClassFileLoadHook              |
 | 6b  | lab06b_class_patcher                | Bytecode rewriting: patch a class at load time, or retransform it in a running JVM |
 | 7   | lab07_jvm_runtime_agent             | GC events with GetTime, system properties, object sizing   |
+| 7b  | lab07b_startup_timeline             | Why is this JVM slow to start? Time, CPU, classes and GC between milestones |
 | 8   | lab08_exception_agent               | Exception/ExceptionCatch callbacks, filtering, stack traces |
 | 8b  | lab08b_mini_debugger                | A mini debugger: deferred breakpoints, locals, single-stepping, field watchpoints |
 | 9   | lab09_advanced_techniques           | Raw monitors, TLS, reentrancy guards, thread-safe logging  |

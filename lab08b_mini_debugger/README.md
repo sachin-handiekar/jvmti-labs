@@ -1,6 +1,6 @@
 # Lab 08b — A Mini Debugger
 
-> **Book:** companion to [Chapter 8: Exception Handling and Debugging](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter8.md) (§8.6) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 8: Exception Handling and Debugging (§8.6) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 The debugging half of JVMTI — what IntelliJ, Eclipse and `jdb` use underneath, through the
 JDK's JDWP agent — in one small agent:

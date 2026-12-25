@@ -1,6 +1,6 @@
 # Lab 09 — Advanced Techniques: Raw Monitors, TLS, Reentrancy
 
-> **Book:** companion to [Chapter 9: Advanced JVMTI Techniques](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter9.md) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 9: Advanced JVMTI Techniques of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 A thread-safe method counter (§9.6) that counts every method entry on every thread —
 exactly, without taking a lock on each call:

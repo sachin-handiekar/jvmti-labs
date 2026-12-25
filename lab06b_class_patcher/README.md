@@ -1,6 +1,6 @@
 # Lab 06b — Class Patcher: Rewriting Bytecode
 
-> **Book:** companion to [Chapter 6: Class Transformation and Bytecode Instrumentation](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter6.md) (§6.8) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 6: Class Transformation and Bytecode Instrumentation (§6.8) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 Lab 6 *watches* classes load. This lab *changes* one: it makes an unmodified Java program
 print something else by rewriting a string literal inside its class file — in plain C,

@@ -1,6 +1,6 @@
 # Lab 13 — Case Study: Allocation Tracker Agent
 
-> **Book:** companion to [Chapter 13: Case Study — Building an Allocation Tracker](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter13.md) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 13: Case Study — Building an Allocation Tracker of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 A complete JVMTI agent that samples object allocations and produces a JSON report.
 

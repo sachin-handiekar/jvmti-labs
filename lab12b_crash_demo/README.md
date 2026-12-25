@@ -1,6 +1,6 @@
 # Lab 12b — Finding a Crash
 
-> **Book:** companion to [Chapter 12: Security and Stability](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter12.md) (§12.7) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 12: Security and Stability (§12.7) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 **This agent crashes the JVM on purpose.** It counts exceptions by the method that handles
 them, and works until the first exception that *nothing* handles. Use it to practise
