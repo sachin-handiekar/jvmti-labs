@@ -47,6 +47,17 @@ git clone https://github.com/brendangregg/FlameGraph.git
 cat profiler_output.txt | ./FlameGraph/flamegraph.pl > profile.svg
 ```
 
+## See Safepoint Bias for Yourself
+
+The test program spends most of its time in `tax` and `discount`, but they're
+missing from the profile: their samples are credited to `priceOrders`, which calls
+them. Run it again with only the simpler JIT compiler, which leaves more places
+where a thread can be sampled, and they appear (§10.5):
+
+```sh
+java -XX:TieredStopAtLevel=1 -agentpath:./build/libprofiler_agent.so ProfilerTestApp
+```
+
 ## Notes
 
 - `GetStackTrace` is safe and portable but **safepoint-biased** — production profilers
