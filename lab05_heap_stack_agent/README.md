@@ -1,6 +1,6 @@
 # Lab 05 — Heap Histogram and Stack Analysis Agent
 
-> **Book:** companion to [Chapter 5: Heap Inspection and Object Tagging](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter5.md) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 5: Heap Inspection and Object Tagging of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 At `VMDeath`, the agent produces a **heap histogram** — the view `jmap -histo` gives you —
 and then dumps the live threads' stacks:

@@ -1,6 +1,6 @@
 # Lab 07 — JVM Runtime Interaction Agent
 
-> **Book:** companion to [Chapter 7: Interacting with the JVM Runtime](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter7.md) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 7: Interacting with the JVM Runtime of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 Demonstrates JVM runtime inspection and GC monitoring:
 

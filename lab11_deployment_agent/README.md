@@ -1,6 +1,6 @@
 # Lab 11 — Deploying and Testing JVMTI Agents
 
-> **Book:** companion to [Chapter 11: Deploying and Testing JVMTI Agents](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter11.md) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 11: Deploying and Testing JVMTI Agents of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 A configurable, production-style JVMTI agent demonstrating deployment concerns:
 

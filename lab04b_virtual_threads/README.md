@@ -1,6 +1,6 @@
 # Lab 04b — Virtual Threads (JDK 21+)
 
-> **Book:** companion to [Chapter 4: Inspecting Threads, Stacks, and Methods](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter4.md) (§4.7) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 4: Inspecting Threads, Stacks, and Methods (§4.7) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 Lab 4's thread dump finds every thread with `GetAllThreads`. Run it against an application
 that uses virtual threads and it misses almost all of them. This lab shows what changes,

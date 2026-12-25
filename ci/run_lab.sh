@@ -127,6 +127,12 @@ lab04b_virtual_threads)
     expect out.txt '^\[VThreads\] Sample "parked-[0-9]+": virtual=yes state=WAITING$'
     expect out.txt 'at LVirtualThreadTestApp;\.waitForever$'
     ;;
+lab04c_lock_contention)
+    run "" ContentionTestApp
+    expect out.txt '^ContentionTestApp finished, counter = 80$'
+    expect out.txt '^\[Contention\] +[0-9.]+ ms total, +[1-9][0-9]* waits, .*LContentionTestApp;writeReport \(line 22\) waiting for LContentionTestApp\$ReportLock;$'
+    reject out.txt 'writeWithReentrantLock|ReentrantLock'   # parked, not a monitor
+    ;;
 lab05_heap_stack_agent)
     run "" HeapStackTestApp
     L=heap_stack_agent.log
@@ -175,6 +181,18 @@ lab07_jvm_runtime_agent)
     expect jvm_runtime_agent.log 'Shallow size of a String instance: [1-9][0-9]* bytes'
     expect jvm_runtime_agent.log '^\[CPU\] thread "CpuBurner" used [1-9][0-9.]* ms'
     expect jvm_runtime_agent.log '^\[CPU\] thread "Sleeper" used'
+    ;;
+lab07b_startup_timeline)
+    # A fixed, small heap so the cache-filling step always causes GCs
+    run "min=5" -Xmx256m StartupTestApp
+    #                                             wall      cpu     classes   GCs
+    # Waiting: long, almost no CPU
+    expect out.txt '^\[Startup\] StartupTestApp\$ConfigClient +(29|[3-9][0-9]|[0-9]{3})[0-9] +[0-9]{1,2} '
+    # Class loading: hundreds of classes
+    expect out.txt '^\[Startup\] StartupTestApp\$TemplateEngine +[0-9]+ +[0-9]+ +[0-9]{3,} '
+    # Memory: garbage collections
+    expect out.txt '^\[Startup\] StartupTestApp\$CacheWarmer +[0-9]+ +[0-9]+ +[0-9]+ +[1-9][0-9]* '
+    expect out.txt '^\[Startup\] last class: StartupTestApp\$Ready$'
     ;;
 lab08_exception_agent)
     run "" ExceptionTestApp

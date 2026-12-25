@@ -1,6 +1,6 @@
 # Lab 08 — Exception Handling Agent
 
-> **Book:** companion to [Chapter 8: Exception Handling and Debugging](https://github.com/sachin-handiekar/learning-jvmti/blob/master/manuscript/chapter8.md) of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
+> **Book:** companion to Chapter 8: Exception Handling and Debugging of *Learning JVMTI*. Read the chapter for the concepts; build and run the code here.
 
 Monitors and logs all Java exceptions with detailed context:
 

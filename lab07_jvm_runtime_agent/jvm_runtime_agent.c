@@ -2,7 +2,7 @@
  * Lab 07 — JVM Runtime Interaction Agent
  *
  * §7.7 "JVM Inspector" example. Demonstrates:
- *   - GetSystemProperty for reading JVM properties (§7.1)
+ *   - GetSystemProperty for reading JVM properties (§7.6)
  *   - GetAvailableProcessors, GetPhase and a live-thread count (§7.2)
  *   - GarbageCollectionStart / GarbageCollectionFinish events with
  *     GetTime-based duration measurement (§7.3)
