@@ -4,8 +4,8 @@
 
 A minimal **sampling CPU profiler**: a dedicated agent thread periodically snapshots
 every Java thread's stack and aggregates identical stacks into collapsed-stack format,
-ready for flamegraph visualization. This is the same technique used by async-profiler,
-JProfiler, and YourKit.
+ready for flamegraph visualization. Profilers such as JProfiler and YourKit
+sample too; async-profiler samples from signals instead of an agent thread (§10.5).
 
 > **Why sampling, not instrumentation?** Method entry/exit hooks fire for *every* call —
 > millions per second — and distort the very timings they measure. Sampling captures

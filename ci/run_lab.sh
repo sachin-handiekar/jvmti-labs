@@ -255,6 +255,18 @@ lab12_stability_agent)
         expect out.txt "SIGSEGVs chained to the JVM's handler: [0-9]+"
     fi
     ;;
+lab12b_crash_demo)
+    # 1. The corrected code survives the uncaught exception
+    run "safe=true" CrashTestApp
+    expect out.txt '^CrashTestApp: finished normally$'
+    expect out.txt '^\[CrashDemo\] [0-9]+ exceptions handled, 1 uncaught$'
+    # 2. The buggy code takes the JVM down, and the crash log names the agent
+    ulimit -c 0 2>/dev/null || true
+    ALLOW_FAIL=1 run "" -XX:ErrorFile=hs_err.log CrashTestApp
+    reject out.txt '^CrashTestApp: finished normally$'
+    expect hs_err.log '^# C  \[(lib)?crash_demo\.'
+    expect hs_err.log 'JavaThread "OrderWorker"'
+    ;;
 lab13_allocation_tracker)
     run "output=report.json" AllocTestApp
     expect report.json '"sampled_allocations": [1-9][0-9]*'

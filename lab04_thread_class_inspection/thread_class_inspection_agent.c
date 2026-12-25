@@ -11,7 +11,7 @@
  *   - GetStackTrace + GetMethodName / GetMethodDeclaringClass /
  *     GetClassSignature to resolve each frame
  *   - GetLineNumberTable (capability: can_get_line_numbers) to map
- *     bytecode indices to source lines when debug info is present
+ *     bytecode indices to source lines when the class has them
  *
  * Also logs the loaded-class count as a bonus (GetLoadedClasses).
  *
@@ -19,7 +19,7 @@
  *   mkdir build && cd build && cmake .. && cmake --build .
  *
  * Run:
- *   javac -g StackTestApp.java     # -g enables line numbers
+ *   javac StackTestApp.java        # line numbers are included by default
  *   java -agentpath:./build/libthread_class_inspection_agent.so StackTestApp
  */
 
@@ -81,7 +81,7 @@ static void dump_thread_stack(jvmtiEnv *jvmti, jthread thread) {
             }
 
             /* Try to map the bytecode index to a source line
-               (requires can_get_line_numbers + javac -g) */
+               (requires can_get_line_numbers) */
             jint line = -1;
             jint line_count;
             jvmtiLineNumberEntry *line_table;

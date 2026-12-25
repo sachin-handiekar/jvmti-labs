@@ -22,7 +22,7 @@
 typedef struct {
     jmethodID method;     /* the allocating application method */
     long      samples;
-    long      bytes;
+    long long bytes;
 } site_t;
 
 static site_t sites[MAX_SITES];
@@ -67,7 +67,7 @@ static void JNICALL cbSampledObjectAlloc(jvmtiEnv *jvmti, JNIEnv *jni,
         }
         if (k < site_count) {
             sites[k].samples++;
-            sites[k].bytes += (long)size;
+            sites[k].bytes += (long long)size;
         }
     }
     (*jvmti)->RawMonitorExit(jvmti, lock);
@@ -92,7 +92,7 @@ static void JNICALL cbVMDeath(jvmtiEnv *jvmti, JNIEnv *jni) {
         if ((*jvmti)->GetMethodDeclaringClass(jvmti, sites[best].method, &cls) == JVMTI_ERROR_NONE)
             (*jvmti)->GetClassSignature(jvmti, cls, &csig, NULL);
         size_t clen = csig ? strlen(csig) : 0;
-        printf("[Sites]   %d. %.*s.%-22s %4ld samples (%5.1f%%), %8ld bytes\n", rank,
+        printf("[Sites]   %d. %.*s.%-22s %4ld samples (%5.1f%%), %8lld bytes\n", rank,
                clen > 2 ? (int)(clen - 2) : 1, clen > 2 ? csig + 1 : "?",
                name ? name : "?", sites[best].samples,
                total ? 100.0 * (double)sites[best].samples / (double)total : 0.0,

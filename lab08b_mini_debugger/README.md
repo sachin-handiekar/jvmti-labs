@@ -30,8 +30,8 @@ cmake --build .
 
 ## Run
 
-Compile the test app with **`-g`**: breakpoints by line need the line-number table, and
-local variable names need the local-variable table that only `-g` adds.
+Compile the test app with **`-g`**: local variables need the
+local-variable table that only `-g` adds.
 
 ```sh
 javac -g DebugTestApp.java

@@ -32,6 +32,7 @@
 #define MAX_SAMPLES    10000
 #define SAMPLE_KEY_LEN 2048
 #define INTERVAL_MS    10
+#define LOCAL_REFS     256   /* initial size; the frame grows if needed */
 
 /* ── Sample storage ── */
 typedef struct {
@@ -41,6 +42,7 @@ typedef struct {
 
 static StackSample samples[MAX_SAMPLES];
 static int sample_count = 0;
+static long dropped_samples = 0;   /* new stacks seen once samples[] was full */
 /* profiler_lock guards samples[] AND the two flags below; it also
    paces the sampler (RawMonitorWait with a timeout) and lets VMDeath
    wait for the sampler to finish (RawMonitorNotifyAll). */
@@ -62,6 +64,8 @@ static void record_sample(const char *key) {
         snprintf(samples[sample_count].key, SAMPLE_KEY_LEN, "%s", key);
         samples[sample_count].count = 1;
         sample_count++;
+    } else {
+        dropped_samples++;   /* never lose data silently */
     }
 }
 
@@ -159,6 +163,16 @@ static void JNICALL sample_thread_func(jvmtiEnv *jvmti, JNIEnv *jni, void *arg) 
         /* Don't hold the lock while walking stacks */
         (*jvmti)->RawMonitorExit(jvmti, profiler_lock);
 
+        /* GetAllThreads and GetMethodDeclaringClass return JNI local
+           references. A callback's are freed when it returns, but this
+           function runs for the life of the JVM: without a frame to pop,
+           every sample would leak its references. */
+        if ((*jni)->PushLocalFrame(jni, LOCAL_REFS) != 0) {
+            (*jni)->ExceptionClear(jni);   /* pending OutOfMemoryError */
+            (*jvmti)->RawMonitorEnter(jvmti, profiler_lock);
+            break;
+        }
+
         jthread *threads = NULL;
         jint thread_count;
 
@@ -169,6 +183,7 @@ static void JNICALL sample_thread_func(jvmtiEnv *jvmti, JNIEnv *jni, void *arg) 
             }
             (*jvmti)->Deallocate(jvmti, (unsigned char*)threads);
         }
+        (*jni)->PopLocalFrame(jni, NULL);   /* frees this round's references */
 
         /* Wait ~10ms between samples. A timed RawMonitorWait doubles
            as a portable sleep — and VMDeath can cut it short. */
@@ -192,6 +207,9 @@ static void write_output(void) {
     }
     fclose(f);
     printf("[Profiler] Wrote %d unique stacks to profiler_output.txt\n", sample_count);
+    if (dropped_samples > 0)
+        printf("[Profiler] WARNING: %ld samples dropped (more than %d distinct stacks)\n",
+               dropped_samples, MAX_SAMPLES);
 }
 
 /* ── Callbacks ── */

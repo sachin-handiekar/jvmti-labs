@@ -26,7 +26,7 @@ cmake --build .
 ## Usage
 
 ```sh
-javac -g StackTestApp.java     # -g enables line-number tables
+javac StackTestApp.java        # line numbers are included by default
 java -agentpath:./build/libthread_class_inspection_agent.so StackTestApp
 ```
 
@@ -42,7 +42,7 @@ java -agentpath:./build/libthread_class_inspection_agent.so StackTestApp
   timed-waiting without sleeping
 - The `DestroyJavaVM` thread's stack is empty: it is the thread running the `VMDeath`
   callback, i.e. executing native agent code
-- Line numbers require classes compiled with `javac -g`; JDK classes show them because
+- Line numbers need a line-number table, which `javac` includes by default (`-g:none` drops it); JDK classes show them because
   the JDK ships debug info
 - This agent only sees **platform** threads: `GetAllThreads` never returns virtual threads
   (JDK 21+). See lab 04b for how to observe them
