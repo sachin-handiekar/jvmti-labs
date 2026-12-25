@@ -1,7 +1,10 @@
 name: Build JVMTI Labs
 
+# Pull requests are built once, on the pull request; main is built after
+# each merge. A branch without a pull request isn't built.
 on:
   push:
+    branches: [main]
     paths:
       - '**.c'
       - '**.h'
@@ -19,6 +22,11 @@ on:
       - 'cmake/**'
       - 'ci/**'
       - '.github/workflows/ci.yml'
+
+# A newer commit on the same pull request or branch replaces the older run
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
