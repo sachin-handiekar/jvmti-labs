@@ -35,24 +35,24 @@ java -agentpath:./build/libjvm_runtime_agent.so RuntimeTestApp
 
 ## Expected Output
 
-`jvm_runtime_agent.log` (JDK 26 on Windows; values vary):
+`jvm_runtime_agent.log` (JDK 21 on macOS; values vary):
 
 ```
 [Runtime] Agent loaded — monitoring GC and runtime.
 [Runtime] VMInit — printing JVM runtime info...
-[Runtime] java.vm.name = Java HotSpot(TM) 64-Bit Server VM
-[Runtime] java.vm.version = 26.0.1+8-34
-[Runtime] java.vm.vendor = Oracle Corporation
-[Runtime] java.home = C:\Program Files\Java\jdk-26.0.1
-[Runtime] processors = 8
+[Runtime] java.vm.name = OpenJDK 64-Bit Server VM
+[Runtime] java.vm.version = 21.0.13.1+2-LTS
+[Runtime] java.vm.vendor = Eclipse Adoptium
+[Runtime] java.home = /.../jdk-21.0.13.1+2/Contents/Home
+[Runtime] processors = 12
 [Runtime] phase = LIVE
-[Runtime] live threads = 5
+[Runtime] live threads = 4
 [Runtime] Shallow size of a String instance: 24 bytes
-[CPU] thread "CpuBurner" used 296.875 ms of CPU
-[CPU] thread "Sleeper" used 0.000 ms of CPU
-[CPU] thread "main" used 46.875 ms of CPU
-[CPU] thread "DestroyJavaVM" used 46.875 ms of CPU
-[GC] 10 collections, total 21.724 ms, max 2.887 ms, avg 2.172 ms
+[CPU] thread "CpuBurner" used 299.466 ms of CPU
+[CPU] thread "Sleeper" used 0.100 ms of CPU
+[CPU] thread "main" used 14.251 ms of CPU
+[CPU] thread "DestroyJavaVM" used 14.339 ms of CPU
+[GC] 10 collections, total 7.964 ms, max 1.042 ms, avg 0.796 ms
 ```
 
 CPU times are only as fine-grained as the OS clock: Windows reports them in 15.6 ms steps.

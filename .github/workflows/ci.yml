@@ -33,9 +33,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Linux runs every supported JDK; macOS (Clang) and Windows (MSVC)
-        # run one, to prove the labs build and work on each platform
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Linux runs every supported JDK; Windows (MSVC) and macOS (Clang)
+        # run one, to prove the labs build and work on each platform.
+        # macOS has a job of its own, below.
+        os: [ubuntu-latest, windows-latest]
         java: ['17', '21', '25']
         project:
           - lab01_capability_checker
@@ -61,10 +62,6 @@ jobs:
           # Virtual threads and their JVMTI API need JDK 21+
           - java: '17'
             project: lab04b_virtual_threads
-          - os: macos-latest
-            java: '17'
-          - os: macos-latest
-            java: '25'
           - os: windows-latest
             java: '17'
           - os: windows-latest
@@ -115,6 +112,26 @@ jobs:
           name: ${{ matrix.project }}-ubuntu
           path: ${{ matrix.project }}/build/
           retention-days: 7
+
+  # Every lab in one job: macOS runners are scarce, so a job for each lab
+  # can wait an hour or more in the queue, and some are never started
+  macos:
+    runs-on: macos-latest
+    name: All labs (macos-latest, JDK 21)
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Build and test every lab (warnings are errors)
+        run: bash ci/run_all.sh
 
   # Worked solutions to the book's ★ exercises, one per chapter
   solutions:

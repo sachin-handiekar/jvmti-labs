@@ -41,7 +41,7 @@ java -agentpath:$PWD/build/libvirtual_threads_agent.so VirtualThreadTestApp
 
 ## Expected Output
 
-(JDK 26; the platform-thread and carrier counts vary with the JDK and CPU count.)
+(JDK 21; the platform-thread and carrier counts vary with the JDK and CPU count.)
 
 ```
 [VThreads] Agent loaded (Lab 04b): tracking virtual threads
@@ -50,15 +50,18 @@ VirtualThreadTestApp started
 VirtualThreadTestApp finished
 
 [VThreads] === Report at VMDeath ===
-[VThreads] ThreadStart events:        13   (platform threads only)
+[VThreads] ThreadStart events:        16   (platform threads only)
 [VThreads] VirtualThreadStart events: 11000
 [VThreads] VirtualThreadEnd events:   1000
 [VThreads] Virtual threads alive:     10000
-[VThreads] GetAllThreads returned:    16 threads: 0 virtual, 8 carrier (ForkJoinPool-*)
+[VThreads] GetAllThreads returned:    18 threads: 0 virtual, 12 carrier (ForkJoinPool-*)
 [VThreads] Sample "parked-0": virtual=yes state=WAITING
+      at Ljdk/internal/vm/Continuation;.yield0
+      at Ljdk/internal/vm/Continuation;.yield
       at Ljava/lang/VirtualThread;.yieldContinuation
       at Ljava/lang/VirtualThread;.park
-      at Ljava/lang/System$1;.parkVirtualThread
+      at Ljava/lang/System$2;.parkVirtualThread
+      at Ljdk/internal/misc/VirtualThreads;.park
       at Ljava/util/concurrent/locks/LockSupport;.park
       at Ljava/util/concurrent/locks/AbstractQueuedSynchronizer;.acquire
       at Ljava/util/concurrent/locks/AbstractQueuedSynchronizer;.acquireSharedInterruptibly
@@ -67,7 +70,7 @@ VirtualThreadTestApp finished
       at LVirtualThreadTestApp;.lambda$main$0
       ...
 [VThreads] Sample "parked-1": virtual=yes state=WAITING
-[VThreads] Sample "parked-2": virtual=yes state=WAITING
+[VThreads] Sample "parked-3": virtual=yes state=WAITING
 ```
 
 11,000 virtual threads started, yet `ThreadStart` fired just 13 times and `GetAllThreads`
