@@ -14,7 +14,7 @@
  *
  * Note: the older JVMTI 1.0 functions (IterateOverHeap,
  * IterateOverReachableObjects) are deprecated; IterateThroughHeap
- * visits each live object exactly once.
+ * visits every object in the heap once, unreachable ones included.
  *
  * Build:
  *   mkdir build && cd build && cmake .. && cmake --build .
@@ -42,7 +42,7 @@ typedef struct {
     jlong  total_bytes;
 } histogram_t;
 
-/* Called once per live object, with every Java thread stopped — keep it
+/* Called once per object, with every Java thread stopped — keep it
    fast and don't call JNI or most JVMTI functions here (§5.6). class_tag
    is the tag of the object's class: our index into the histogram. */
 static jint JNICALL heap_iteration_cb(jlong class_tag, jlong size,

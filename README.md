@@ -23,6 +23,7 @@ Each lab directory contains a self-contained JVMTI agent with a companion Java t
 | 10  | lab10_profiler_agent                | Minimal sampling profiler with flamegraph output           |
 | 11  | lab11_deployment_agent              | Production agent: OnLoad + OnAttach, config, log rotation  |
 | 12  | lab12_stability_agent               | Security & stability: capability degradation, safe shutdown, signal chaining |
+| 12b | lab12b_crash_demo                   | An agent that crashes on purpose: finding the bug from `hs_err_pid*.log` |
 | 13  | lab13_allocation_tracker            | Case study: allocation sampling (SampledObjectAlloc) with JSON output |
 
 ### Shared Infrastructure

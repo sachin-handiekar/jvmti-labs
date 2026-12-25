@@ -14,8 +14,8 @@
  *   - Field watchpoint: SetFieldModificationWatch reports every write to
  *     a field, with the old and new value and where it happened
  *
- * Compile the test app with `javac -g` — breakpoints by line and local
- * variable names need the debug tables that -g adds.
+ * Compile the test app with `javac -g`: local variables need the table
+ * that only -g adds. (Line numbers are there by default.)
  *
  * Build:
  *   mkdir build && cd build && cmake .. && cmake --build .
@@ -44,7 +44,7 @@ static jint      step_line   = -1;      /* last line reported */
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
 
-/* Source line for a bytecode location, or -1 (needs javac -g) */
+/* Source line for a bytecode location, or -1 if there is no line table */
 static jint line_of(jvmtiEnv *jvmti, jmethodID method, jlocation loc) {
     jint count = 0, line = -1;
     jvmtiLineNumberEntry *table = NULL;
@@ -204,7 +204,7 @@ static void JNICALL cbClassPrepare(jvmtiEnv *jvmti, JNIEnv *jni,
         if (name && strcmp(name, BREAK_METHOD) == 0) {
             jlocation loc = location_of_line(jvmti, methods[i], BREAK_LINE);
             if (loc < 0) {
-                printf("[Debugger] No code on line %d (compile with javac -g)\n", BREAK_LINE);
+                printf("[Debugger] No code on line %d of this method\n", BREAK_LINE);
             } else {
                 jvmtiError err = (*jvmti)->SetBreakpoint(jvmti, methods[i], loc);
                 CHECK_JVMTI_ERROR(jvmti, err, "SetBreakpoint");

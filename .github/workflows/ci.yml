@@ -45,6 +45,7 @@ jobs:
           - lab10_profiler_agent
           - lab11_deployment_agent
           - lab12_stability_agent
+          - lab12b_crash_demo
           - lab13_allocation_tracker
         exclude:
           # Virtual threads and their JVMTI API need JDK 21+

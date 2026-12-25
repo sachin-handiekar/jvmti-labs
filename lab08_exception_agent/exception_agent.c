@@ -5,7 +5,7 @@
  *   - Exception and ExceptionCatch callbacks
  *   - Capturing stack traces at exception throw sites
  *   - Correlating throw and catch locations
- *   - Filtering out JDK-internal exceptions (§8.6 — thousands per
+ *   - Filtering out JDK-internal exceptions (§8.7 — thousands per
  *     second are normal; always filter by package prefix)
  *   - Safe JNI use inside the Exception callback: every call that can
  *     throw is followed by ExceptionCheck/ExceptionClear, so no pending
@@ -86,7 +86,7 @@ static void JNICALL cbException(jvmtiEnv *jvmti, JNIEnv *jni,
         (*jvmti)->GetClassSignature(jvmti, decl_class, &throw_class, NULL);
     }
 
-    /* Filter: only log exceptions that involve application code (§8.6) */
+    /* Filter: only log exceptions that involve application code (§8.7) */
     if (!is_relevant(jvmti, throw_class, catch_method)) {
         if (throw_class)
             (*jvmti)->Deallocate(jvmti, (unsigned char*)throw_class);

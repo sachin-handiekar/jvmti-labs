@@ -50,9 +50,9 @@ typedef struct {
     int       in_callback;      /* reentrancy guard */
 } thread_data_t;
 
-/* Returns this thread's data, creating it on first use. Threads that
-   were already running when the agent loaded (like main) never got a
-   ThreadStart event, so they are set up lazily here. */
+/* Returns this thread's data, creating it on first use. A thread can
+   fire MethodEntry without having had a ThreadStart event — one that was
+   running before the agent attached, for example — so set it up lazily. */
 static thread_data_t* get_thread_data(jvmtiEnv* jvmti, jthread thread) {
     thread_data_t* data = NULL;
     jvmtiError err = (*jvmti)->GetThreadLocalStorage(jvmti, thread,

@@ -5,7 +5,8 @@
  *   - Registers a ClassFileLoadHook callback, which the JVM calls with
  *     the raw class-file bytes of every class before it is defined
  *   - Requests can_generate_all_class_hook_events so the hook also
- *     fires for classes loaded very early (and for retransformation)
+ *     fires for the JDK's own classes. (The first few hundred, loaded
+ *     before VMStart, need can_generate_early_class_hook_events too)
  *   - Filters out JDK classes (java/, jdk/, sun/) — §6.3: never
  *     instrument these, and don't flood the output with them
  *   - Prints a class-count / bytecode-size summary at VMDeath
@@ -81,7 +82,7 @@ JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM *vm, char *options, void *reserved) {
     if (err != JVMTI_ERROR_NONE) return JNI_ERR;
 
     /* ClassFileLoadHook itself needs no capability; this one extends it
-       to classes loaded during early startup and to retransformation. */
+       to every class, including the JDK's own. */
     jvmtiCapabilities caps;
     memset(&caps, 0, sizeof(caps));
     caps.can_generate_all_class_hook_events = 1;

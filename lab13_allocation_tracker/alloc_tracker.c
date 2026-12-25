@@ -43,7 +43,8 @@ static char output_path[512] = "alloc_report.json";
 typedef struct {
     char class_sig[256];
     long count;        /* number of samples, NOT total allocations */
-    long total_bytes;  /* bytes of the sampled objects */
+    long long total_bytes;  /* bytes of the sampled objects (long is
+                               only 32 bits on Windows) */
 } alloc_entry_t;
 
 static alloc_entry_t alloc_table[MAX_CLASSES];
@@ -75,7 +76,8 @@ static void dump_json(void) {
         return;
     }
 
-    long total_samples = 0, total_bytes = 0;
+    long total_samples = 0;
+    long long total_bytes = 0;
     for (int i = 0; i < alloc_table_size; i++) {
         total_samples += alloc_table[i].count;
         total_bytes   += alloc_table[i].total_bytes;
@@ -85,12 +87,12 @@ static void dump_json(void) {
     fprintf(fp, "  \"summary\": {\n");
     fprintf(fp, "    \"total_classes\": %d,\n", alloc_table_size);
     fprintf(fp, "    \"sampled_allocations\": %ld,\n", total_samples);
-    fprintf(fp, "    \"sampled_bytes\": %ld,\n", total_bytes);
+    fprintf(fp, "    \"sampled_bytes\": %lld,\n", total_bytes);
     fprintf(fp, "    \"sampling_interval_bytes\": %d\n", SAMPLING_INTERVAL_BYTES);
     fprintf(fp, "  },\n");
     fprintf(fp, "  \"classes\": [\n");
     for (int i = 0; i < alloc_table_size; i++) {
-        fprintf(fp, "    {\"class\": \"%s\", \"count\": %ld, \"bytes\": %ld}%s\n",
+        fprintf(fp, "    {\"class\": \"%s\", \"count\": %ld, \"bytes\": %lld}%s\n",
                 alloc_table[i].class_sig,
                 alloc_table[i].count,
                 alloc_table[i].total_bytes,
@@ -112,7 +114,8 @@ static void dump_json(void) {
 /* ------------------------------------------------------------------ */
 
 static void print_console_report(void) {
-    long total_samples = 0, total_bytes = 0;
+    long total_samples = 0;
+    long long total_bytes = 0;
     for (int i = 0; i < alloc_table_size; i++) {
         total_samples += alloc_table[i].count;
         total_bytes   += alloc_table[i].total_bytes;
@@ -121,7 +124,7 @@ static void print_console_report(void) {
     printf("\n[Tracker] === Allocation Report (sampled) ===\n");
     printf("[Tracker] Classes seen:         %d\n", alloc_table_size);
     printf("[Tracker] Sampled allocations:  %ld\n", total_samples);
-    printf("[Tracker] Sampled bytes:        %ld\n", total_bytes);
+    printf("[Tracker] Sampled bytes:        %lld\n", total_bytes);
     printf("[Tracker] Top allocators (by samples):\n");
 
     /* Simple selection of the top 5 — the table is small */
@@ -134,7 +137,7 @@ static void print_console_report(void) {
                 best = i;
         }
         printed[best] = 1;
-        printf("  %d. %s — %ld samples, %ld bytes\n", rank,
+        printf("  %d. %s — %ld samples, %lld bytes\n", rank,
                alloc_table[best].class_sig,
                alloc_table[best].count,
                alloc_table[best].total_bytes);
@@ -150,8 +153,8 @@ static void print_console_report(void) {
 
 /* Fires roughly once per sampling-interval bytes of allocation per
    thread, for ALL allocation paths including bytecode `new`.
-   The numbers are samples, not exact counts — multiply sampled bytes
-   by the interval ratio for estimates (see §13.5). */
+   The numbers are samples, not exact counts — each one stands for
+   about one interval's worth of allocation (see §13.5). */
 static void JNICALL cbSampledObjectAlloc(jvmtiEnv *jvmti, JNIEnv *jni,
                                           jthread thread, jobject object,
                                           jclass object_klass, jlong size) {
@@ -165,7 +168,7 @@ static void JNICALL cbSampledObjectAlloc(jvmtiEnv *jvmti, JNIEnv *jni,
     int idx = find_or_add_class(class_sig);
     if (idx >= 0) {
         alloc_table[idx].count++;
-        alloc_table[idx].total_bytes += (long)size;
+        alloc_table[idx].total_bytes += (long long)size;
     }
     (*jvmti)->RawMonitorExit(jvmti, alloc_lock);
 

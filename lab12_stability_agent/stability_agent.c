@@ -34,7 +34,7 @@
 /* ------------------------------------------------------------------ */
 
 static jrawMonitorID agent_lock = NULL;
-static volatile int shutting_down = 0;
+static int shutting_down = 0;
 static int exception_monitoring = 0;   /* degraded gracefully if unsupported */
 static long exception_count = 0;
 
@@ -134,10 +134,8 @@ static void JNICALL cbException(jvmtiEnv *jvmti, JNIEnv *jni,
                                  jlocation location, jobject exception,
                                  jmethodID catch_method,
                                  jlocation catch_location) {
-    if (shutting_down) return;   /* skip work during shutdown (§12.2) */
-
     (*jvmti)->RawMonitorEnter(jvmti, agent_lock);
-    exception_count++;
+    if (!shutting_down) exception_count++;   /* flag read under the lock (§12.2) */
     (*jvmti)->RawMonitorExit(jvmti, agent_lock);
 }
 
@@ -150,7 +148,9 @@ static void JNICALL cbVMInit(jvmtiEnv *jvmti, JNIEnv *jni, jthread thread) {
 
 /* Safe shutdown pattern (§12.2): flag, disable events, then clean up */
 static void JNICALL cbVMDeath(jvmtiEnv *jvmti, JNIEnv *jni) {
+    (*jvmti)->RawMonitorEnter(jvmti, agent_lock);
     shutting_down = 1;
+    (*jvmti)->RawMonitorExit(jvmti, agent_lock);
 
     /* Disable all events FIRST so no callback runs during teardown */
     if (exception_monitoring) {
