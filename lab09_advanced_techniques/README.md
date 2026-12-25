@@ -32,27 +32,27 @@ java -agentpath:./build/libadvanced_agent.so AdvancedTestApp
 
 ## Expected Output
 
-`advanced_agent.log` (JDK 26; counts vary):
+`advanced_agent.log` (JDK 21; counts vary):
 
 ```
 [Agent] Agent_OnLoad complete — advanced features active.
 [ThreadStart] Notification Thread — TLS allocated
 [ThreadStart] main — TLS allocated
 [ThreadStart] Common-Cleaner — TLS allocated
-[ThreadStart] Worker-B — TLS allocated
 [ThreadStart] Worker-A — TLS allocated
+[ThreadStart] Worker-B — TLS allocated
 [ThreadStart] Worker-C — TLS allocated
-[Sample] Worker-C: entry #10000 is Ljdk/internal/util/DecimalDigits;.uncheckedPutPairLatin1
+[Sample] Worker-A: entry #10000 is Ljava/lang/Math;.min
 ...
-[ThreadEnd] Worker-C — 26746 method entries
-[ThreadEnd] Worker-B — 20924 method entries
-[ThreadEnd] Worker-A — 27557 method entries
-[ThreadEnd] main — 9587 method entries
+[ThreadEnd] Worker-C — 16112 method entries
+[ThreadEnd] Worker-A — 24979 method entries
+[ThreadEnd] Worker-B — 15734 method entries
+[ThreadEnd] main — 5120 method entries
 [ThreadStart] DestroyJavaVM — TLS allocated
 [ThreadEnd] DestroyJavaVM — 11 method entries
-[Agent] VMDeath — 84825 method entries across 5 finished threads
+[Agent] VMDeath — 61956 method entries across 5 finished threads
 ```
 
 The total is exactly the sum of the per-thread counts — the CI check verifies that. Each
-worker calls `doWork` only 500 times, yet records over 20,000 method entries: nearly all of
+worker calls `doWork` only 500 times, yet records over 15,000 method entries: nearly all of
 them are JDK methods running underneath (`String.valueOf`, `trim`, ...).

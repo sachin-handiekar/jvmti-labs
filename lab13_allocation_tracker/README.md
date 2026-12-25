@@ -51,15 +51,15 @@ AllocTestApp started
 AllocTestApp finished
 
 [Tracker] === Allocation Report (sampled) ===
-[Tracker] Classes seen:         7
-[Tracker] Sampled allocations:  226
-[Tracker] Sampled bytes:        2218096
+[Tracker] Classes seen:         5
+[Tracker] Sampled allocations:  227
+[Tracker] Sampled bytes:        2050704
 [Tracker] Top allocators (by samples):
-  1. [B — 172 samples, 953920 bytes
-  2. Ljava/lang/String; — 38 samples, 912 bytes
-  3. [Ljava/lang/Object; — 7 samples, 1205712 bytes
+  1. [B — 165 samples, 881120 bytes
+  2. Ljava/lang/String; — 51 samples, 1224 bytes
+  3. [Ljava/lang/Object; — 6 samples, 1168216 bytes
   4. Ljava/util/HashMap$Node; — 4 samples, 128 bytes
-  5. [Ljava/util/HashMap$Node; — 2 samples, 40992 bytes
+  5. Ljava/lang/Integer; — 1 samples, 16 bytes
 [Tracker] Full report: alloc_report.json
 [Tracker] ============================
 ```
@@ -69,9 +69,9 @@ AllocTestApp finished
 ```json
 {
   "summary": {
-    "total_classes": 8,
-    "sampled_allocations": 225,
-    "sampled_bytes": 2079160,
+    "total_classes": 5,
+    "sampled_allocations": 227,
+    "sampled_bytes": 2050704,
     "sampling_interval_bytes": 65536
   },
   "classes": [ ... ]

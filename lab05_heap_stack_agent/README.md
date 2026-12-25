@@ -41,26 +41,25 @@ java -agentpath:./build/libheap_stack_agent.so HeapStackTestApp
 
 ## Expected Output
 
-`heap_stack_agent.log` (JDK 26; numbers vary by JDK and garbage collector):
+`heap_stack_agent.log` (JDK 21; numbers vary by JDK and garbage collector):
 
 ```
 [HeapStack] Agent loaded — heap/stack analysis ready.
 [Heap] Walking the heap...
-[Heap] 112417 objects, 5410176 bytes in 813 classes
+[Heap] 111743 objects, 7122240 bytes in 659 classes
 [Heap] Top classes by shallow size:
   rank     objects        bytes  class
-     1       49154      2583488  [B
-     2       28978       695472  Ljava/lang/String;
-     3          48       519368  [Ljdk/internal/vm/FillerElement;
+     1       48354      2558480  [B
+     2          14      2349792  [Ljdk/internal/vm/FillerElement;
+     3       27994       671856  Ljava/lang/String;
      4       20000       480000  LHeapStackTestApp$CacheEntry;
-     5        1558       411480  [Ljava/lang/Object;
+     5        1216       387480  [Ljava/lang/Object;
      ...
-[Stacks] 10 live threads:
+[Stacks] 9 live threads:
   ...
   Thread: Worker-0
-    at Ljava/lang/Thread;.sleepNanos0 (bci=-1)
-    at Ljava/lang/Thread;.sleepNanos (bci=33)
-    at Ljava/lang/Thread;.sleep (bci=25)
+    at Ljava/lang/Thread;.sleep0 (bci=-1)
+    at Ljava/lang/Thread;.sleep (bci=60)
     at LHeapStackTestApp;.recursiveWork (bci=7)
     at LHeapStackTestApp;.recursiveWork (bci=19)
     ...
