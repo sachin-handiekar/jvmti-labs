@@ -291,6 +291,12 @@ lab13_allocation_tracker)
     expect report.json '"sampled_allocations": [1-9][0-9]*'
     expect report.json '"class": "\[B"'
     reject report.json '"class": "\[C"'
+    # The case study (§13.6): the getter's copies dominate until it is fixed
+    run "" OrderReportApp
+    expect out.txt '^Allocated [0-9]{4,} MB in '
+    expect out.txt '^  1\. \[Ljava/lang/Object; '
+    run "" OrderReportApp fixed
+    expect out.txt '^Allocated [0-9]{1,3} MB in '
     ;;
 
 # ---- Exercise solutions (one per chapter) ----------------------------
@@ -367,6 +373,8 @@ lab13_allocation_tracker/solutions/allocation_sites)
     run "" AllocTestApp
     expect out.txt '^\[Sites\] Allocation sites \([1-9][0-9]* samples\):$'
     expect out.txt '^\[Sites\]   1\. AllocTestApp\.(large|small)Allocations '
+    run "" OrderReportApp
+    expect out.txt '^\[Sites\]   1\. OrderReportApp\$Order\.prices '
     ;;
 *)
     fail "no checks defined for $LAB" ;;

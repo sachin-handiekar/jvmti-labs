@@ -83,6 +83,18 @@ AllocTestApp finished
 > stable (and what matters) is the *ranking*: `[B` (byte[]) leads by samples, because every
 > `String` stores its characters in a `byte[]` since JDK 9 — you won't see `[C` entries.
 
+## Find a Real Problem
+
+`OrderReportApp` allocates about 2.7 GB to write a small report. Use the tracker to
+see *what* it allocates, and the agent in `solutions/allocation_sites` to see *where*.
+Then compare with the fixed version. §13.6 works through it.
+
+```sh
+javac OrderReportApp.java
+java -agentpath:./build/liballoc_tracker.so OrderReportApp
+java -agentpath:./build/liballoc_tracker.so OrderReportApp fixed
+```
+
 ## Requirements
 
 - JDK 11 or newer (the agent fails fast with a clear message on older JVMs)
